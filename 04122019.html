@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>San Valentín 💖</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #ffe6eb;
+            padding-top: 60px;
+            overflow: hidden;
+        }
+        h1 {
+            color: #d6336c;
+        }
+        button {
+            font-size: 18px;
+            padding: 12px 25px;
+            margin: 10px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        button:hover {
+            transform: scale(1.1);
+        }
+        .si {
+            background-color: #ff4d6d;
+            color: white;
+        }
+        .obvio {
+            background-color: #ff85a1;
+            color: white;
+        }
+        #respuesta {
+            margin-top: 30px;
+            font-size: 20px;
+            color: #6a1b4d;
+        }
+
+        /* ❤️ Corazones */
+        .corazon {
+            position: fixed;
+            bottom: -20px;
+            font-size: 24px;
+            animation: subir 3s linear forwards;
+            pointer-events: none;
+        }
+
+        @keyframes subir {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-600px) scale(1.5);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>💘 Hola mi amor 💘</h1>
+    <p>Tengo una pregunta importante para ti, pero antes quiero recortarte algo. Eres la persona mas especial que dios pudo haberme traído. Todos los dias que paso a tu lado son especiales, y espero algún dia regresarte todo lo que me haz dado y pagarte todo lo que me haz enseñado. Me haz dado más amor del que pensé que existía.</p>
+    <h2>Ahora si, la pregunta ¿Quieres ser mi San Valentín? 🌹</h2>
+
+    <button class="si" onclick="respuestaSi()">Shí 💕</button>
+    <button class="obvio" onclick="respuestaObvio()">Ño 😳</button>
+
+
+    <div id="respuesta"></div>
+
+    <script>
+        function lanzarCorazones() {
+            for (let i = 0; i < 12; i++) {
+                const c = document.createElement("div");
+                c.classList.add("corazon");
+                c.innerHTML = "💖";
+                c.style.left = Math.random() * 100 + "vw";
+                c.style.animationDuration = (2 + Math.random() * 2) + "s";
+                document.body.appendChild(c);
+
+                setTimeout(() => {
+                    c.remove();
+                }, 3000);
+            }
+        }
+
+        function respuestaSi() {
+            document.getElementById("respuesta").innerHTML =
+            "🥰 Gracias mi amor, espero que así sea por todos los 14 de febrero que me queden en la vida. No estés enojada conmigo, yo tambien te extraño, pero nos vemos a las 4:30💖";
+            lanzarCorazones();
+        }
+
+        function respuestaObvio() {
+            document.getElementById("respuesta").innerHTML =
+            "Te equivocaste bb era en el otro💘✨";
+            lanzarCorazones();
+        }
+
+    </script>
+
+</body>
+</html>
